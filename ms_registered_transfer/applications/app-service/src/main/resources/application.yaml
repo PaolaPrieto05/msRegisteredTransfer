@@ -1,10 +1,25 @@
-##Spring Configuration
-server:
-  port: 8080
 spring:
   application:
-    name: ms_registered_transfer
-  devtools:
-    add-properties: false
-  profiles:
-    include:
+    name: "ms_registered_transfer"
+  r2dbc:
+    url: "${DB_URL}"
+    username: "${DB_USER}"
+    password: "${DB_PASSWORD}"
+  sql:
+    init:
+      mode: "always"
+      schema-locations: "classpath:schema.sql"
+      data-locations: "classpath:data.sql"
+jwt:
+  secret: "${JWT_SECRET}"
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8080"

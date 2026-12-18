@@ -8,7 +8,6 @@ import lombok.Setter;
 import java.time.Instant;
 
 @Getter
-@Setter
 @AllArgsConstructor
 @Builder(toBuilder = true)
 public class CuentaInscrita {

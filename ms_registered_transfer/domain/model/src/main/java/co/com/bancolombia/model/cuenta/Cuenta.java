@@ -5,7 +5,6 @@ import lombok.Getter;
 import lombok.Setter;
 
 @Getter
-@Setter
 @AllArgsConstructor
 @Builder(toBuilder = true)
 public class Cuenta {
@@ -13,6 +12,6 @@ public class Cuenta {
     private String titularDocumento;
     private TipoCuenta tipo;
     private EstadoCuenta estado;
-    private Long saldoDisponible;
+    private long saldoDisponible;
     private boolean exentaGmf;
 }
